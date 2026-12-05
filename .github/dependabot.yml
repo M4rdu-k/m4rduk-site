@@ -1,0 +1,23 @@
+version: 2
+
+# Free on public repositories. Actions are pinned to commit SHAs, so Dependabot
+# is what keeps those pins current; qa/ holds the only npm dependencies.
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "security"
+
+  - package-ecosystem: "npm"
+    directory: "/qa"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
