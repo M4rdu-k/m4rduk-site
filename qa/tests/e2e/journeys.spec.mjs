@@ -43,10 +43,10 @@ test.describe("user journeys", () => {
     }
   });
 
-  test("six videos wait as posters, and one click loads the player", async ({ page }) => {
+  test("the video waits as a poster, and one click loads the player", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("#music .video")).toHaveCount(6);
-    await expect(page.locator("#music .video-play")).toHaveCount(6);
+    await expect(page.locator("#music .video")).toHaveCount(1);
+    await expect(page.locator("#music .video-play")).toHaveCount(1);
     // Nothing from YouTube should be embedded before a visitor asks.
     await expect(page.locator("#music iframe")).toHaveCount(0);
 
@@ -56,8 +56,8 @@ test.describe("user journeys", () => {
 
     const frame = page.locator("#music iframe").first();
     await expect(frame).toHaveCount(1);
-    await expect(frame).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/48dgUN3HQfo/);
-    await expect(frame).toHaveAttribute("title", /Winter sonatas/);
+    await expect(frame).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/ARtBUD94UzA/);
+    await expect(frame).toHaveAttribute("title", /Hail to the fallen/);
   });
 
   test("the closing call to action works", async ({ page }) => {
