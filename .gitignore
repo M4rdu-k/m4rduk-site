@@ -1,0 +1,7 @@
+node_modules/
+qa/node_modules/
+qa/reports/
+qa/test-results/
+qa/playwright-report/
+.DS_Store
+*.log

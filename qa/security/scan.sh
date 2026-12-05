@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# Gate 6: security proof. Everything free; nothing leaves the machine except
+# the header check against the deployed URL you already own.
+set -uo pipefail
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+cd "$ROOT"
+FAIL=0
+
+echo "-- 1. dependency audit (npm) --"
+if [ -f package.json ]; then
+  npm audit --omit=dev --audit-level=high || FAIL=1
+else
+  echo "no package.json: the page ships zero runtime dependencies"
+fi
+
+echo "-- 2. secrets in the working tree and git history --"
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks dir . --no-banner --redact --exit-code 1 || FAIL=1
+else
+  echo "gitleaks not installed; documented patterns keep it out of scope:"
+  echo "  install: brew install gitleaks | or download the release binary"
+fi
+# Fallback that always runs: obvious key shapes in the shipped files.
+if grep -nE '(AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{36}|BEGIN [A-Z ]*PRIVATE KEY)' \
+   index.html styles.css main.js 2>/dev/null; then
+  echo "FAIL: possible secret in shipped files"; FAIL=1
+else
+  echo "no key-shaped strings in the shipped files"
+fi
+
+echo "-- 3. static analysis (SAST) --"
+if command -v semgrep >/dev/null 2>&1; then
+  semgrep scan --config auto --error --quiet || FAIL=1
+else
+  echo "semgrep not installed (pip install semgrep); skipped"
+fi
+
+echo "-- 4. untrusted data sinks --"
+if grep -nE '(innerHTML|outerHTML|insertAdjacentHTML|eval\(|new Function)' main.js; then
+  echo "review the sinks above: untrusted data must never reach them"
+else
+  echo "no HTML-injection sinks in main.js"
+fi
+
+echo "-- 5. live response headers --"
+URL="https://m4rduk-76cyzx.freebuff.site/"
+if command -v curl >/dev/null 2>&1; then
+  HEADERS="$(curl -sSI "$URL" | tr -d '\r')"
+  echo "$HEADERS" | sed -n '1p'
+  for h in content-security-policy x-content-type-options referrer-policy \
+           strict-transport-security permissions-policy; do
+    if echo "$HEADERS" | grep -qi "^$h:"; then
+      echo "present: $h"
+    else
+      echo "MISSING: $h"; FAIL=1
+    fi
+  done
+else
+  echo "curl unavailable; header check not run"
+fi
+
+echo "-- 6. third-party surface --"
+echo "iframes at load: $(grep -c '<iframe' index.html) (players load only on click)"
+echo "click-to-load posters: $(grep -c 'class=\"video-play\"' index.html)"
+echo "external scripts: $(grep -c '<script[^>]*src=\"http' index.html)"
+
+if [ "$FAIL" -ne 0 ]; then
+  echo "SECURITY GATE FAILED"
+  exit 1
+fi
+echo "security gate passed (with the skips noted above)"
