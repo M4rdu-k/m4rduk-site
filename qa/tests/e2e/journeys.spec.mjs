@@ -5,6 +5,10 @@ test.describe("user journeys", () => {
     const errors = [];
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
     page.on("requestfailed", (r) => errors.push(`${r.url()} ${r.failure()?.errorText}`));
+    // Name the URL for any 4xx/5xx, otherwise a bare "404" tells you nothing.
+    page.on("response", (r) => {
+      if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`);
+    });
 
     const res = await page.goto("/");
     expect(res.status()).toBe(200);
