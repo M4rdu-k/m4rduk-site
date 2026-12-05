@@ -48,7 +48,7 @@ else
 fi
 
 echo "-- 5. live response headers --"
-URL="https://m4rduk-76cyzx.freebuff.site/"
+URL="${SECURITY_URL:-https://m4rduk-76cyzx.freebuff.site/}"
 if command -v curl >/dev/null 2>&1; then
   HEADERS="$(curl -sSI "$URL" | tr -d '\r')"
   echo "$HEADERS" | sed -n '1p'
@@ -62,6 +62,30 @@ if command -v curl >/dev/null 2>&1; then
   done
 else
   echo "curl unavailable; header check not run"
+fi
+
+echo "-- 5b. Cloudflare allowlist still in the live CSP --"
+# The free visitor counter needs script-src static.cloudflareinsights.com and
+# connect-src cloudflareinsights.com. A refactor that rewrites the CSP must not
+# drop them silently, and a wildcard must never be the way they are restored.
+CSP="$(echo "$HEADERS" | grep -i '^content-security-policy:' | sed 's/^[^:]*:[[:space:]]*//' | tr -d '\r')"
+if [ -z "$CSP" ]; then
+  echo "FAIL: no content-security-policy header, so the allowlist cannot be present"
+  FAIL=1
+else
+  for host in "https://static.cloudflareinsights.com" "https://cloudflareinsights.com"; do
+    if printf '%s' "$CSP" | grep -qF "$host"; then
+      echo "allowlisted: $host"
+    else
+      echo "FAIL: CSP no longer allows $host — the free visitor counter would be blocked"; FAIL=1
+    fi
+  done
+  if printf '%s' "$CSP" | grep -qE '\*\.cloudflare(insights)?\.com|https?://\*'; then
+    echo "FAIL: CSP uses a Cloudflare wildcard; the allowlist must stay exact hosts"; FAIL=1
+  fi
+  case "$CSP" in *"'unsafe-inline'"*|*"'unsafe-eval'"*)
+    echo "FAIL: CSP gained 'unsafe-inline'/'unsafe-eval' alongside the allowlist"; FAIL=1;;
+  esac
 fi
 
 echo "-- 6. third-party surface --"
