@@ -88,6 +88,34 @@ else
   esac
 fi
 
+echo "-- 5c. Cloudflare allowlist still declared in worker.js (pre-deploy) --"
+# 5b only reads the deployed header, so a dropped host looks healthy until the
+# next deploy. This reads the source instead. Comment lines are stripped first:
+# the file explains the allowlist in prose, and prose must not satisfy a check.
+if [ ! -f worker.js ]; then
+  echo "FAIL: worker.js is missing, so the CSP has no source of truth"; FAIL=1
+else
+  SOURCE="$(grep -vE '^[[:space:]]*//' worker.js)"
+  for pair in \
+    "script-src|https://static.cloudflareinsights.com" \
+    "connect-src|https://cloudflareinsights.com"; do
+    directive="${pair%%|*}"
+    host="${pair#*|}"
+    line="$(printf '%s\n' "$SOURCE" | grep -E "^[[:space:]]*\"$directive " || true)"
+    if printf '%s' "$line" | grep -qF "$host"; then
+      echo "declared: $directive $host"
+    else
+      echo "FAIL: worker.js $directive no longer declares $host — the free visitor counter would be blocked once deployed"; FAIL=1
+    fi
+  done
+  if printf '%s\n' "$SOURCE" | grep -qE '\*\.cloudflare(insights)?\.com|https?://\*'; then
+    echo "FAIL: worker.js CSP uses a Cloudflare wildcard; the allowlist must stay exact hosts"; FAIL=1
+  fi
+  if printf '%s\n' "$SOURCE" | grep -qE "'unsafe-inline'|'unsafe-eval'"; then
+    echo "FAIL: worker.js CSP gained 'unsafe-inline'/'unsafe-eval'"; FAIL=1
+  fi
+fi
+
 echo "-- 6. third-party surface --"
 echo "iframes at load: $(grep -c '<iframe' index.html) (players load only on click)"
 echo "click-to-load posters: $(grep -c 'class=\"video-play\"' index.html)"
