@@ -91,7 +91,7 @@ fi
 echo "-- 6. third-party surface --"
 echo "iframes at load: $(grep -c '<iframe' index.html) (players load only on click)"
 echo "click-to-load posters: $(grep -c 'class=\"video-play\"' index.html)"
-echo "external scripts: $(grep -c '<script[^>]*src=\"http' index.html)"
+echo "external scripts: $(grep -c '<script[^>]*src="http' index.html)"
 
 if [ "$FAIL" -ne 0 ]; then
   echo "SECURITY GATE FAILED"
