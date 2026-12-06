@@ -30,6 +30,10 @@
     x: 0, // eased pointer x
     y: 0,
     scroll: window.scrollY,
+    sm: window.scrollY, // smoothed scroll: planes trail the page, so depth reads on touch too
+    vel: 0, // scroll velocity (px/frame), drives the skew on big type
+    last: 0, // timestamp of the last real pointer / tilt input
+    gyro: false,
     vh: window.innerHeight,
     stageTop: 0,
     stageH: 0,
@@ -41,6 +45,9 @@
 
   const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
   const depthScale = () => Math.min(1, window.innerWidth / 1000);
+  // phones have no hover, so scroll has to carry the depth: boost it on narrow screens
+  const scrollBoost = () => (window.innerWidth < 760 ? 1.55 : 1);
+  const coarse = window.matchMedia("(pointer: coarse)");
 
   /* ── Golden spiral: real φ maths, drawn at runtime ────── */
   function buildSpiral() {
@@ -114,6 +121,7 @@
   window.addEventListener(
     "pointermove",
     (e) => {
+      state.last = performance.now();
       state.tx = (e.clientX / window.innerWidth - 0.5) * 2;
       state.ty = (e.clientY / window.innerHeight - 0.5) * 2;
     },
@@ -128,6 +136,23 @@
     },
     { passive: true }
   );
+
+  /* Tilt: Android and desktop browsers expose the gyroscope without a prompt.
+     iOS gates it behind requestPermission(); we never ask, so there is no
+     surprise dialog: iOS visitors get scroll depth plus the idle drift. */
+  if ("DeviceOrientationEvent" in window && typeof DeviceOrientationEvent.requestPermission !== "function") {
+    window.addEventListener(
+      "deviceorientation",
+      (e) => {
+        if (e.gamma == null || e.beta == null) return;
+        state.gyro = true;
+        state.last = performance.now();
+        state.tx = clamp(e.gamma / 22, -1, 1);
+        state.ty = clamp((e.beta - 55) / 22, -1, 1);
+      },
+      { passive: true }
+    );
+  }
 
   window.addEventListener("scroll", () => {
     state.scroll = window.scrollY;
@@ -165,17 +190,30 @@
   }
 
   /* ── Frame ────────────────────────────────────────────── */
-  function frame() {
+  function frame(now) {
+    // no input for a moment: a slow Lissajous drift keeps the scene breathing
+    if (now - state.last > 2200) {
+      state.tx = Math.sin(now / 3200) * 0.7;
+      state.ty = Math.cos(now / 4300) * 0.5;
+    }
+
+    // smoothed scroll trails the real one; the gap is the velocity
+    const target = state.scroll;
+    state.sm += (target - state.sm) * 0.12;
+    state.vel = clamp(target - state.sm, -80, 80);
+
     // ease toward the pointer so nothing snaps
     state.x += (state.tx - state.x) * 0.085;
     state.y += (state.ty - state.y) * 0.085;
 
     const scale = depthScale();
-    const scroll = state.scroll;
+    const scroll = state.sm;
+    const boost = scrollBoost();
+    const skew = clamp(state.vel * -0.09, -7, 7);
 
     for (const el of planes) {
       const depth = parseFloat(el.dataset.depth || "0") * scale;
-      const speed = parseFloat(el.dataset.scroll || "0");
+      const speed = parseFloat(el.dataset.scroll || "0") * boost;
       const tx = -state.x * depth;
       const ty = -state.y * depth * 0.82 - scroll * speed;
       el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
@@ -219,28 +257,29 @@
       const dist = center - (scroll + state.vh / 2);
       for (const line of lines) {
         const speed = parseFloat(line.dataset.speed || "0");
-        line.style.transform = `translate3d(0, ${(dist * speed).toFixed(2)}px, 0)`;
+        line.style.transform = `translate3d(0, ${(dist * speed * boost).toFixed(2)}px, 0) skewY(${skew.toFixed(2)}deg)`;
       }
     }
 
     // content blocks and cards drift against the scroll
     const mid = scroll + state.vh / 2;
+    const driftBoost = boost > 1 ? 1.4 : 1;
 
     for (const d of driftTargets) {
       const dist = d.top + d.h / 2 - mid;
-      d.el.style.setProperty("--dy", (dist * d.speed).toFixed(1) + "px");
+      d.el.style.setProperty("--dy", (dist * d.speed * driftBoost).toFixed(1) + "px");
     }
 
     for (let i = 0; i < cardTargets.length; i++) {
       const c = cardTargets[i];
       const dist = c.top + c.h / 2 - mid;
-      const speed = 0.014 + i * 0.006;
+      const speed = (0.014 + i * 0.006) * driftBoost;
       c.el.style.setProperty("--dy", (dist * speed).toFixed(1) + "px");
     }
 
     if (progressBar) {
       const max = Math.max(1, state.docH - state.vh);
-      progressBar.style.width = clamp(scroll / max, 0, 1) * 100 + "%";
+      progressBar.style.width = clamp(state.scroll / max, 0, 1) * 100 + "%";
     }
 
     requestAnimationFrame(frame);
@@ -293,12 +332,18 @@
     document.fonts.ready.then(measure);
   }
 
+  // the hint says mouse on desktop, tilt on touch
+  const hint = document.querySelector(".eyebrow");
+  if (hint && coarse.matches) {
+    hint.lastChild.textContent = "Tilt · scroll";
+  }
+
   if (reduced.matches) {
     // no motion: reveal everything, leave the planes where they are
     document.querySelectorAll(".reveal, .card, .pop").forEach((el) => el.classList.add("in"));
     if (progressBar) progressBar.style.width = "0%";
   } else {
-    requestAnimationFrame(frame);
+    requestAnimationFrame((t) => { state.last = t; frame(t); });
   }
 })();
 
