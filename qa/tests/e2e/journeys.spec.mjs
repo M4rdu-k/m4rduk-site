@@ -51,13 +51,26 @@ test.describe("user journeys", () => {
     await expect(page.locator("#music iframe")).toHaveCount(0);
 
     const first = page.locator("#music .video-play").first();
+    // Read the id and title off the facade instead of naming one track: the
+    // point is that the click loads the video this button advertises, which
+    // has to keep holding when the page moves on to a newer upload.
+    const id = await first.getAttribute("data-id");
+    const title = await first.getAttribute("data-title");
+    expect(id).toMatch(/^[A-Za-z0-9_-]{11}$/);
+    expect(title).toBeTruthy();
     await expect(first).toHaveAccessibleName(/^Play /);
     await first.click();
 
     const frame = page.locator("#music iframe").first();
     await expect(frame).toHaveCount(1);
-    await expect(frame).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/ARtBUD94UzA/);
-    await expect(frame).toHaveAttribute("title", /Hail to the fallen/);
+    await expect(frame).toHaveAttribute(
+      "src",
+      new RegExp(`youtube-nocookie\\.com/embed/${id}`),
+    );
+    await expect(frame).toHaveAttribute(
+      "title",
+      new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+    );
   });
 
   test("the closing call to action works", async ({ page }) => {
