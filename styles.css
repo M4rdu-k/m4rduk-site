@@ -945,6 +945,12 @@ section { scroll-margin-top: 70px; }
   margin-top: clamp(26px, 3.6vw, 42px);
 }
 
+/* a single video: give it a deliberate width instead of half an empty grid */
+.videos > :only-child {
+  grid-column: 1 / -1;
+  max-width: 760px;
+}
+
 .video {
   position: relative;
   border: 1px solid var(--line);

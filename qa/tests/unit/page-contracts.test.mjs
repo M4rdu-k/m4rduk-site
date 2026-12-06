@@ -5,8 +5,8 @@ import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
-// Every assertion below is grounded in a fact measured from these files, or
-// read directly from the markup. Nothing is assumed.
+// Every assertion below is grounded in a fact measured from these files by
+// tools/audit.py or read directly from the markup. Nothing is assumed.
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../../..");
 const read = (f) => readFileSync(path.join(root, f), "utf8");
@@ -32,7 +32,7 @@ test("embeds are click-to-load posters, not iframes at load", () => {
   assert.equal(iframes.length, 0, `iframes present at load: ${iframes.length}`);
 
   const facades = [...html.matchAll(/<button class="video-play"[^>]*>/g)].map((m) => m[0]);
-  assert.equal(facades.length, 6, `video facades: ${facades.length}`);
+  assert.equal(facades.length, 1, `video facades: ${facades.length}`);
   for (const tag of facades) {
     assert.match(tag, /data-id="[A-Za-z0-9_-]{11}"/, "facade without a video id");
     assert.match(tag, /data-title="[^"]+"/, "facade without a title for the player");
@@ -40,7 +40,7 @@ test("embeds are click-to-load posters, not iframes at load", () => {
   }
 
   const posters = [...html.matchAll(/<img src="https:\/\/i\.ytimg\.com[^"]*"[^>]*>/g)].map((m) => m[0]);
-  assert.equal(posters.length, 6, `posters: ${posters.length}`);
+  assert.equal(posters.length, 1, `posters: ${posters.length}`);
   for (const tag of posters) {
     assert.match(tag, /loading="lazy"/, "poster without lazy loading");
     assert.match(tag, /width="\d+" height="\d+"/, "poster without intrinsic size (CLS risk)");
