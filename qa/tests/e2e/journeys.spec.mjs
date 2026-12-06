@@ -43,21 +43,34 @@ test.describe("user journeys", () => {
     }
   });
 
-  test("six videos wait as posters, and one click loads the player", async ({ page }) => {
+  test("the video waits as a poster, and one click loads the player", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("#music .video")).toHaveCount(6);
-    await expect(page.locator("#music .video-play")).toHaveCount(6);
+    await expect(page.locator("#music .video")).toHaveCount(1);
+    await expect(page.locator("#music .video-play")).toHaveCount(1);
     // Nothing from YouTube should be embedded before a visitor asks.
     await expect(page.locator("#music iframe")).toHaveCount(0);
 
     const first = page.locator("#music .video-play").first();
+    // Read the id and title off the facade instead of naming one track: the
+    // point is that the click loads the video this button advertises, which
+    // has to keep holding when the page moves on to a newer upload.
+    const id = await first.getAttribute("data-id");
+    const title = await first.getAttribute("data-title");
+    expect(id).toMatch(/^[A-Za-z0-9_-]{11}$/);
+    expect(title).toBeTruthy();
     await expect(first).toHaveAccessibleName(/^Play /);
     await first.click();
 
     const frame = page.locator("#music iframe").first();
     await expect(frame).toHaveCount(1);
-    await expect(frame).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/48dgUN3HQfo/);
-    await expect(frame).toHaveAttribute("title", /Winter sonatas/);
+    await expect(frame).toHaveAttribute(
+      "src",
+      new RegExp(`youtube-nocookie\\.com/embed/${id}`),
+    );
+    await expect(frame).toHaveAttribute(
+      "title",
+      new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+    );
   });
 
   test("the closing call to action works", async ({ page }) => {

@@ -48,7 +48,7 @@ else
 fi
 
 echo "-- 5. live response headers --"
-URL="https://m4rduk-76cyzx.freebuff.site/"
+URL="${SECURITY_URL:-https://m4rduk-76cyzx.freebuff.site/}"
 if command -v curl >/dev/null 2>&1; then
   HEADERS="$(curl -sSI "$URL" | tr -d '\r')"
   echo "$HEADERS" | sed -n '1p'
@@ -64,10 +64,62 @@ else
   echo "curl unavailable; header check not run"
 fi
 
+echo "-- 5b. Cloudflare allowlist still in the live CSP --"
+# The free visitor counter needs script-src static.cloudflareinsights.com and
+# connect-src cloudflareinsights.com. A refactor that rewrites the CSP must not
+# drop them silently, and a wildcard must never be the way they are restored.
+CSP="$(echo "$HEADERS" | grep -i '^content-security-policy:' | sed 's/^[^:]*:[[:space:]]*//' | tr -d '\r')"
+if [ -z "$CSP" ]; then
+  echo "FAIL: no content-security-policy header, so the allowlist cannot be present"
+  FAIL=1
+else
+  for host in "https://static.cloudflareinsights.com" "https://cloudflareinsights.com"; do
+    if printf '%s' "$CSP" | grep -qF "$host"; then
+      echo "allowlisted: $host"
+    else
+      echo "FAIL: CSP no longer allows $host — the free visitor counter would be blocked"; FAIL=1
+    fi
+  done
+  if printf '%s' "$CSP" | grep -qE '\*\.cloudflare(insights)?\.com|https?://\*'; then
+    echo "FAIL: CSP uses a Cloudflare wildcard; the allowlist must stay exact hosts"; FAIL=1
+  fi
+  case "$CSP" in *"'unsafe-inline'"*|*"'unsafe-eval'"*)
+    echo "FAIL: CSP gained 'unsafe-inline'/'unsafe-eval' alongside the allowlist"; FAIL=1;;
+  esac
+fi
+
+echo "-- 5c. Cloudflare allowlist still declared in worker.js (pre-deploy) --"
+# 5b only reads the deployed header, so a dropped host looks healthy until the
+# next deploy. This reads the source instead. Comment lines are stripped first:
+# the file explains the allowlist in prose, and prose must not satisfy a check.
+if [ ! -f worker.js ]; then
+  echo "FAIL: worker.js is missing, so the CSP has no source of truth"; FAIL=1
+else
+  SOURCE="$(grep -vE '^[[:space:]]*//' worker.js)"
+  for pair in \
+    "script-src|https://static.cloudflareinsights.com" \
+    "connect-src|https://cloudflareinsights.com"; do
+    directive="${pair%%|*}"
+    host="${pair#*|}"
+    line="$(printf '%s\n' "$SOURCE" | grep -E "^[[:space:]]*\"$directive " || true)"
+    if printf '%s' "$line" | grep -qF "$host"; then
+      echo "declared: $directive $host"
+    else
+      echo "FAIL: worker.js $directive no longer declares $host — the free visitor counter would be blocked once deployed"; FAIL=1
+    fi
+  done
+  if printf '%s\n' "$SOURCE" | grep -qE '\*\.cloudflare(insights)?\.com|https?://\*'; then
+    echo "FAIL: worker.js CSP uses a Cloudflare wildcard; the allowlist must stay exact hosts"; FAIL=1
+  fi
+  if printf '%s\n' "$SOURCE" | grep -qE "'unsafe-inline'|'unsafe-eval'"; then
+    echo "FAIL: worker.js CSP gained 'unsafe-inline'/'unsafe-eval'"; FAIL=1
+  fi
+fi
+
 echo "-- 6. third-party surface --"
 echo "iframes at load: $(grep -c '<iframe' index.html) (players load only on click)"
 echo "click-to-load posters: $(grep -c 'class=\"video-play\"' index.html)"
-echo "external scripts: $(grep -c '<script[^>]*src=\"http' index.html)"
+echo "external scripts: $(grep -c '<script[^>]*src="http' index.html)"
 
 if [ "$FAIL" -ne 0 ]; then
   echo "SECURITY GATE FAILED"
