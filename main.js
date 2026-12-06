@@ -338,8 +338,15 @@
     hint.lastChild.textContent = "Tilt · scroll";
   }
 
+  const emblemVideo = document.querySelector(".emblem-video");
+
   if (reduced.matches) {
-    // no motion: reveal everything, leave the planes where they are
+    // no motion: the poster frame stays, the loop stops
+    if (emblemVideo) {
+      emblemVideo.removeAttribute("autoplay");
+      emblemVideo.pause();
+    }
+    // reveal everything, leave the planes where they are
     document.querySelectorAll(".reveal, .card, .pop").forEach((el) => el.classList.add("in"));
     if (progressBar) progressBar.style.width = "0%";
   } else {
