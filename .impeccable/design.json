@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T05:00:00Z",
+  "title": "Design System: M4RDUK",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "neutral", "displayName": "Sumi Black", "canonical": "#0a0908", "tonalRamp": ["#0a0908", "#131110", "#1d1a18", "#2c2825", "#3f3a36", "#58524c", "#7b746b", "#a39b90"] },
+      "ink-raised": { "role": "neutral", "displayName": "Raised Ink", "canonical": "#131110", "tonalRamp": ["#0a0908", "#131110", "#1d1a18", "#2c2825", "#3f3a36", "#58524c", "#7b746b", "#a39b90"] },
+      "bone": { "role": "neutral", "displayName": "Bone", "canonical": "#ebe5da", "tonalRamp": ["#4a4640", "#6a655d", "#8a847a", "#a8a195", "#c2bcb0", "#d6d0c4", "#ebe5da", "#f6f2ea"] },
+      "muted-bone": { "role": "neutral", "displayName": "Muted Bone", "canonical": "#a89f92", "tonalRamp": ["#3a3631", "#544f48", "#6e675e", "#887f73", "#a89f92", "#bdb5a9", "#d1cbc0", "#e4dfd5"] },
+      "seal": { "role": "primary", "displayName": "Hanko Vermilion", "canonical": "#bd3027", "tonalRamp": ["#3a0f0c", "#5e1914", "#85221b", "#a52921", "#bd3027", "#d4493e", "#ee5a4b", "#f6a095"] },
+      "seal-pressed": { "role": "primary", "displayName": "Pressed Vermilion", "canonical": "#a52921", "tonalRamp": ["#3a0f0c", "#5e1914", "#85221b", "#a52921", "#bd3027", "#d4493e", "#ee5a4b", "#f6a095"] },
+      "seal-text": { "role": "primary", "displayName": "Vermilion Ink", "canonical": "#ee5a4b", "tonalRamp": ["#3a0f0c", "#5e1914", "#85221b", "#bd3027", "#d4493e", "#ee5a4b", "#f58176", "#fbc4bd"] },
+      "brush-line": { "role": "neutral", "displayName": "Brush Line", "canonical": "rgba(235, 229, 218, 0.16)", "tonalRamp": ["#0a0908", "#1a1816", "#252321", "#302d2a", "#3b3835", "#4a4642", "#5b5752", "#6e6a64"] }
+    },
+    "typographyMeta": {
+      "display-xl": { "displayName": "Display XL", "purpose": "Vertical M4RDUK wordmark, stacked letters on the left edge of the hero." },
+      "headline": { "displayName": "Headline", "purpose": "Section h2 in Shippori Mincho 700." },
+      "title": { "displayName": "Title", "purpose": "Lane and video h3; also seal button labels at 1.1rem." },
+      "tagline": { "displayName": "Tagline", "purpose": "Lowercase tracked tagline under the hero." },
+      "body": { "displayName": "Body", "purpose": "Default running text in the system sans." },
+      "body-lead": { "displayName": "Lead", "purpose": "Section sub copy in Muted Bone, max 58ch." },
+      "label": { "displayName": "Label", "purpose": "Buttons and text links, 600 weight." }
+    },
+    "shadows": [
+      { "name": "seal-rest", "value": "0 8px 22px rgba(0, 0, 0, 0.5)", "purpose": "Soft drop under seal buttons; pressed state is 0 3px 10px rgba(0,0,0,0.5)." },
+      { "name": "play-stamp", "value": "0 10px 30px rgba(0, 0, 0, 0.55)", "purpose": "Video play seal." },
+      { "name": "wordmark-lift", "value": "0 4px 24px rgba(0, 0, 0, 0.7)", "purpose": "Text shadow behind the vertical title." }
+    ],
+    "motion": [
+      { "name": "ease-ink", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Reveals, underline sweeps, seal hover, emblem entrance (2.2s)." },
+      { "name": "sweep", "value": "0.35s", "purpose": "Link underline sweep." },
+      { "name": "reveal", "value": "0.9s", "purpose": "Opacity reveal of sections and lanes." },
+      { "name": "ticker", "value": "38s linear infinite", "purpose": "Discipline marquee." },
+      { "name": "reduced-motion", "value": "animation and transition durations set to 0.001ms", "purpose": "All motion is silenced under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "narrow", "value": "420px" },
+      { "name": "mobile", "value": "760px" },
+      { "name": "stack", "value": "860px" },
+      { "name": "hero-stack", "value": "899px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Seal Button",
+      "kind": "button",
+      "refersTo": "button-seal",
+      "description": "Primary action: a tilted, vermilion stamp with a bone Mincho label.",
+      "html": "<a class=\"ds-seal\" href=\"#\">Listen</a>",
+      "css": ".ds-seal { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 2rem; color: #ebe5da; font-family: \"Shippori Mincho\", Georgia, serif; font-weight: 700; font-size: 1.1rem; letter-spacing: 0.08em; text-decoration: none; transform: rotate(-1.2deg); box-shadow: 0 8px 22px rgba(0,0,0,0.5); transition: transform 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-seal::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #bd3027; transition: background-color 0.2s; } .ds-seal:hover { transform: rotate(0deg) translateY(-2px); } .ds-seal:hover::before { background: #a52921; } .ds-seal:active { transform: rotate(0deg) translateY(1px); box-shadow: 0 3px 10px rgba(0,0,0,0.5); } .ds-seal:focus-visible { outline: 2px solid #ebe5da; outline-offset: 4px; }"
+    },
+    {
+      "name": "Text Link Button",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Quiet secondary action and social links; underline sweeps in on hover.",
+      "html": "<a class=\"ds-text\" href=\"#\">See the work</a>",
+      "css": ".ds-text { display: inline-flex; align-items: center; min-height: 48px; padding: 0 0.9rem; color: #ebe5da; font-weight: 600; font-size: 0.95rem; text-decoration: none; background: linear-gradient(#ee5a4b, #ee5a4b) no-repeat 0.9rem calc(100% - 10px) / 0 1px; transition: background-size 0.35s cubic-bezier(0.16,1,0.3,1), color 0.2s; } .ds-text:hover, .ds-text:focus-visible { background-size: calc(100% - 1.8rem) 1px; color: #fff; } .ds-text:focus-visible { outline: 2px solid #ebe5da; outline-offset: 4px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Fixed bar over an ink fade: seal mark brand left, muted links right with a vermilion sweep underline.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-mark\">M4</span> M4RDUK</a><nav class=\"ds-links\"><a href=\"#\">Disciplines</a><a href=\"#\">Music</a></nav></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; background: linear-gradient(to bottom, #0a0908 30%, transparent); } .ds-brand { display: inline-flex; align-items: center; gap: 0.7rem; min-height: 44px; color: #ebe5da; font-family: \"Shippori Mincho\", Georgia, serif; font-weight: 700; letter-spacing: 0.2em; text-decoration: none; } .ds-mark { display: inline-grid; place-items: center; width: 30px; height: 30px; background: #bd3027; color: #ebe5da; font-size: 0.8rem; letter-spacing: 0; border-radius: 3px; transform: rotate(-4deg); } .ds-links { display: flex; gap: 16px; } .ds-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.5rem; color: #a89f92; font-size: 0.9rem; text-decoration: none; background: linear-gradient(#ee5a4b, #ee5a4b) no-repeat 0.5rem calc(100% - 9px) / 0 2px; transition: color 0.2s, background-size 0.35s cubic-bezier(0.16,1,0.3,1); } .ds-links a:hover, .ds-links a:focus-visible { color: #ebe5da; background-size: calc(100% - 1rem) 2px; } .ds-links a:focus-visible { outline: 2px solid #ebe5da; outline-offset: 4px; }"
+    },
+    {
+      "name": "Discipline Lane",
+      "kind": "custom",
+      "refersTo": "lane-seal",
+      "description": "Signature row replacing cards: seal icon, Mincho title, muted text, tapered brush rule on top.",
+      "html": "<article class=\"ds-lane\"><span class=\"ds-lane-seal\"><svg viewBox=\"0 0 48 48\" width=\"34\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 15 9 24l10 9M29 15l10 9-10 9\"/></svg></span><h3>Software developer</h3><p>Builds the thing, then builds it again smaller.</p></article>",
+      "css": ".ds-lane { display: grid; grid-template-columns: 76px minmax(0,0.9fr) minmax(0,1.3fr); gap: 0 40px; align-items: start; padding: 36px 0; background: linear-gradient(90deg, rgba(235,229,218,0.38), rgba(235,229,218,0.04) 85%, transparent) no-repeat top / 100% 1px; color: #ebe5da; } .ds-lane-seal { grid-column: 1; grid-row: 1; display: grid; place-items: center; width: 64px; height: 64px; background: #bd3027; color: #ebe5da; transform: rotate(-3deg); } .ds-lane h3 { grid-column: 2; align-self: center; margin: 0; font-family: \"Shippori Mincho\", Georgia, serif; font-weight: 700; font-size: 1.6rem; line-height: 1.15; } .ds-lane p { grid-column: 3; margin: 0; max-width: 52ch; color: #a89f92; font-size: 1.02rem; line-height: 1.7; }"
+    },
+    {
+      "name": "Video Frame",
+      "kind": "card",
+      "refersTo": "video-frame",
+      "description": "Sharp 16:9 frame with a hairline border, a pressed corner stamp and a vermilion play seal.",
+      "html": "<div class=\"ds-video\"><span class=\"ds-play\"></span></div>",
+      "css": ".ds-video { position: relative; aspect-ratio: 16 / 9; max-width: 480px; background: #131110; border: 1px solid rgba(235,229,218,0.16); overflow: hidden; } .ds-video::after { content: \"\"; position: absolute; right: 14px; top: 14px; width: 22px; height: 22px; background: #bd3027; border-radius: 2px; transform: rotate(8deg); } .ds-play { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 84px; height: 84px; background: #bd3027; border-radius: 3px; transform: translate(-50%,-50%) rotate(-2deg); box-shadow: 0 10px 30px rgba(0,0,0,0.55); } .ds-play::before { content: \"\"; margin-left: 6px; border-left: 22px solid #ebe5da; border-block: 13px solid transparent; }"
+    },
+    {
+      "name": "Ticker",
+      "kind": "custom",
+      "refersTo": "brush-line",
+      "description": "Hairline-bordered band of muted Mincho names split by tilted vermilion squares.",
+      "html": "<div class=\"ds-ticker\"><span>Software developer</span><i></i><span>Growth hacker</span><i></i><span>Gamer</span></div>",
+      "css": ".ds-ticker { display: flex; align-items: center; gap: 28px; padding: 14px 0; border-block: 1px solid rgba(235,229,218,0.16); font-family: \"Shippori Mincho\", Georgia, serif; font-size: 1.05rem; letter-spacing: 0.12em; color: #a89f92; white-space: nowrap; } .ds-ticker i { width: 9px; height: 9px; background: #bd3027; transform: rotate(8deg); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Ink and Seal",
+    "overview": "One calm black ink painting. The ground is sumi black with a faint paper grain, text is warm bone, depth comes from grey mist planes and thin tapered brush strokes drifting at different speeds, and the supplied chrome angel emblem is the only bright, glossy thing on the page. Everything the visitor can act on is stamped in vermilion, like a hanko pressed onto paper: slightly off true, slightly rough at the edge.",
+    "keyCharacteristics": [
+      "Sumi black ground (#0a0908) with warm bone text, never pure black or white.",
+      "Vermilion seal is the single accent and marks actions, marks and bullets only.",
+      "Chrome is reserved for the emblem video; no other surface is glossy or metallic.",
+      "Mist is radial gradients of bone at 10% or less; no blur filters on the page.",
+      "Seals are square, tilted a few degrees, and edged with an SVG displacement filter.",
+      "Reveal and parallax motion, all gated by prefers-reduced-motion."
+    ],
+    "rules": [
+      { "name": "The One Seal Rule", "body": "Vermilion is the only chromatic color. It appears as a solid fill (seal) or, on black, as its lighter text variant. Never add a second hue.", "section": "colors" },
+      { "name": "The Only Shine Rule", "body": "Chrome and gloss belong to the emblem. No gradient sheen, metallic fill, glow or neon edge on any other element.", "section": "colors" },
+      { "name": "The Serif Speaks Rule", "body": "Names, headings, seal captions and the ticker are Shippori Mincho; running text is always the sans.", "section": "typography" },
+      { "name": "The Outline Echo Rule", "body": "In the motion band, the first and third lines are outlined (1.5px bone stroke at 55%, transparent fill) and the middle line is solid bone. Outline plus solid is the only sanctioned text-stroke treatment.", "section": "typography" },
+      { "name": "The Flat Ink Rule", "body": "Panels have no cards, no fills and no borders beyond a hairline. Separation comes from space, a brush rule, or mist.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the ground Sumi Black (#0a0908) and text Bone (#ebe5da) or Muted Bone (#a89f92).",
+      "Do mark every primary action or brand mark as a vermilion seal: square, 2 to 4px corners, slightly tilted, edge-roughened with the `#rough` filter.",
+      "Do use Vermilion Ink (#ee5a4b) for any vermilion text or hairline on black; keep Hanko Vermilion (#bd3027) for fills carrying bone text.",
+      "Do build sections as lanes and open stacks separated by a tapered brush rule or space.",
+      "Do use the shared ease `cubic-bezier(0.16, 1, 0.3, 1)` for reveals and hover sweeps, and keep every animation silenced under prefers-reduced-motion.",
+      "Do keep tap targets at 44px or more."
+    ],
+    "donts": [
+      "Don't add neon, glow, or violet and teal accents; the old look is replaced.",
+      "Don't put gloss, chrome, or metallic gradients on anything but the emblem.",
+      "Don't use equal-weight card grids, boxed panels, or filled containers.",
+      "Don't use hard offset shadows; seal shadows are soft, dark and ambient.",
+      "Don't use pure #000 or #fff.",
+      "Don't use blur filters on mist; it is gradient-only."
+    ]
+  }
+}
