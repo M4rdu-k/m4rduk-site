@@ -21,11 +21,14 @@ test.describe("user journeys", () => {
   test("hero social buttons point at the real profiles", async ({ page }) => {
     await page.goto("/");
     const ig = page.locator(".hero-socials a").first();
-    const yt = page.locator(".hero-socials a").last();
+    const yt = page.locator(".hero-socials a").nth(1);
+    const x = page.locator(".hero-socials a").nth(2);
     await expect(ig).toHaveAttribute("href", "https://instagram.com/m4.rduk");
     await expect(ig).toContainText("@m4.rduk");
     await expect(yt).toHaveAttribute("href", /m4rduk444/);
     await expect(yt).toContainText("@m4rduk444");
+    await expect(x).toHaveAttribute("href", "https://x.com/m4rduk3");
+    await expect(x).toContainText("@m4rduk3");
   });
 
   test("navigation reaches every section", async ({ page }) => {

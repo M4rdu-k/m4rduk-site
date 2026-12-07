@@ -1,0 +1,9 @@
+{
+  // Preview deployment on the Cloudflare free plan. Separate from any production site.
+  "name": "m4rduk-preview",
+  "main": "worker.js",
+  "compatibility_date": "2025-06-01",
+  "assets": { "directory": "./_site", "binding": "ASSETS" },
+  "workers_dev": true,
+  "preview_urls": true
+}

@@ -50,7 +50,7 @@ test("embeds are click-to-load posters, not iframes at load", () => {
 });
 
 test("new-tab links carry noopener", () => {
-  assert.equal(blankLinks.length, 3, `target=_blank links: ${blankLinks.length}`);
+  assert.equal(blankLinks.length, 7, `target=_blank links: ${blankLinks.length}`);
   for (const tag of blankLinks) {
     assert.match(tag, /rel="[^"]*noopener/, `unsafe target=_blank: ${tag.slice(0, 60)}`);
   }

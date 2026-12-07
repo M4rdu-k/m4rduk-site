@@ -36,7 +36,7 @@ test.describe("UI and accessibility", () => {
     await page.goto("/");
     await page.waitForTimeout(400);
     const hidden = await page.evaluate(() =>
-      [...document.querySelectorAll(".reveal, .card, [data-depth]")].filter((el) => {
+      [...document.querySelectorAll(".reveal, [data-depth]")].filter((el) => {
         const s = getComputedStyle(el);
         return s.opacity === "0" || s.visibility === "hidden";
       }).length,

@@ -5,16 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>M4RDUK — the peaceful killer</title>
   <meta name="description" content="M4RDUK, the peaceful killer — software developer, growth hacker, gamer and music producer." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0716'/%3E%3Cpath d='M8 24V9l8 10 8-10v15' fill='none' stroke='%237c5cff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0908'/%3E%3Cpath d='M8 24V9l8 10 8-10v15' fill='none' stroke='%23bd3027' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="preload" href="assets/fonts/shippori-mincho-700-latin.woff2" as="font" type="font/woff2" crossorigin />
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <filter id="rough" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" />
+    </filter>
+  </svg>
   <a class="skip" href="#top">Skip to content</a>
 
   <div class="progress" aria-hidden="true"><span></span></div>
 
   <header class="nav">
-    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span> M4RDUK</a>
+    <a class="brand" href="#top"><span class="seal-mark" aria-hidden="true">M4</span> M4RDUK</a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#work">Disciplines</a>
       <a href="#ratio">Ratio</a>
@@ -25,81 +32,52 @@
   </header>
 
   <main id="top">
-    <!-- ── HERO ───────────────────────────────────────────── -->
+    <!-- hero: one black ink painting, the chrome angel is the only light -->
     <section class="hero" id="hero">
       <div class="scene" aria-hidden="true">
-        <div class="layer stars" data-depth="16" data-scroll="0.06">
-          <div class="stars-a"></div>
-          <div class="stars-b"></div>
+        <div class="layer mist-far" data-depth="14" data-scroll="0.05"><span class="mist m1"></span><span class="mist m2"></span></div>
+        <div class="layer streaks" data-depth="26" data-scroll="0.16"><span class="streak s1"></span><span class="streak s2"></span><span class="streak s3"></span><span class="streak s4"></span></div>
+        <div class="layer emblem" data-depth="30" data-scroll="0.22">
+          <div class="emblem-frame">
+            <video class="emblem-video" autoplay muted loop playsinline preload="auto" poster="assets/emblem-poster.webp" width="360" height="640" disablepictureinpicture>
+              <source src="assets/emblem.webm" type="video/webm" />
+            </video>
+          </div>
         </div>
-
-        <div class="layer nebula" data-depth="30" data-scroll="0.14">
-          <span class="blob b1"></span>
-          <span class="blob b2"></span>
-          <span class="blob b3"></span>
-        </div>
-
-        <div class="layer floor" data-depth="8" data-scroll="0.24">
-          <div class="grid-plane"></div>
-        </div>
-
-        <div class="layer rings" data-depth="62" data-scroll="0.4">
-          <span class="core"></span>
-          <span class="ring r1"></span>
-          <span class="ring r2"></span>
-          <span class="ring r3"></span>
-        </div>
-
-        <div class="layer panes" data-depth="96" data-scroll="0.56">
-          <span class="pane p1"></span>
-          <span class="pane p2"></span>
-        </div>
-
-        <div class="layer chips" data-depth="124" data-scroll="0.72">
-          <span class="chip c1">developer</span>
-          <span class="chip c2">growth</span>
-          <span class="chip c3">producer</span>
-          <span class="chip c4">gamer</span>
-        </div>
+        <div class="layer mist-near" data-depth="70" data-scroll="0.42"><span class="mist m3"></span><span class="mist m4"></span></div>
+        <div class="layer stamp" data-depth="110" data-scroll="0.6"><span class="stamp-seal">M4</span></div>
       </div>
 
-      <div class="spot" aria-hidden="true"></div>
+      <h1 class="title" aria-label="M4RDUK">
+        <span data-depth="46">M</span><span data-depth="34">4</span><span data-depth="58">R</span><span data-depth="30">D</span><span data-depth="50">U</span><span data-depth="40">K</span>
+      </h1>
 
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Move your mouse · scroll</p>
-
-        <h1 class="title" aria-label="M4RDUK">
-          <span data-depth="34">M</span><span data-depth="22">4</span><span data-depth="46">R</span><span data-depth="20">D</span><span data-depth="36">U</span><span data-depth="28">K</span>
-        </h1>
-
-        <p class="tagline"><span>the peaceful killer</span></p>
-
-        <div class="hero-socials">
-          <a class="btn primary" href="https://instagram.com/m4.rduk" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
-              <rect x="3" y="3" width="18" height="18" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" />
-            </svg>
-            @m4.rduk
-          </a>
-          <a class="btn ghost yt" href="https://youtube.com/@m4rduk444" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
-              <path d="M10.6 9.6l4.4 2.4-4.4 2.4z" fill="currentColor" stroke="none" />
-            </svg>
-            @m4rduk444
-          </a>
-        </div>
+        <p class="tagline">the peaceful killer</p>
 
         <p class="lede">
           Software developer, growth hacker, gamer and music producer — four disciplines in one
-          person, stacked like planes. Move the mouse and watch them pull apart.
+          person, stacked like planes. <span class="lede-hint">Move the mouse and watch them pull apart.</span>
         </p>
 
         <div class="hero-actions">
-          <a class="btn primary" href="#work">See the work</a>
-          <a class="btn ghost" href="#more">the peaceful killer</a>
+          <a class="btn seal" href="#music">Listen</a>
+          <a class="btn text" href="#work">See the work</a>
+        </div>
+
+        <div class="hero-socials">
+          <a class="btn text" href="https://instagram.com/m4.rduk" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg>
+            @m4.rduk
+          </a>
+          <a class="btn text yt" href="https://youtube.com/@m4rduk444" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="4" /><path d="M10.6 9.6l4.4 2.4-4.4 2.4z" fill="currentColor" stroke="none" /></svg>
+            @m4rduk444
+          </a>
+          <a class="btn text" href="https://x.com/m4rduk3" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>
+            @m4rduk3
+          </a>
         </div>
       </div>
 
@@ -109,19 +87,18 @@
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
         <span class="ticker-group">
-          <span>Software developer</span><i>·</i><span>Growth hacker</span><i>·</i><span>Gamer</span><i>·</i><span>Music producer</span><i>·</i>
+          <span>Software developer</span><i></i><span>Growth hacker</span><i></i><span>Gamer</span><i></i><span>Music producer</span><i></i>
         </span>
         <span class="ticker-group">
-          <span>Software developer</span><i>·</i><span>Growth hacker</span><i>·</i><span>Gamer</span><i>·</i><span>Music producer</span><i>·</i>
+          <span>Software developer</span><i></i><span>Growth hacker</span><i></i><span>Gamer</span><i></i><span>Music producer</span><i></i>
         </span>
       </div>
     </div>
 
-    <!-- ── DISCIPLINES ────────────────────────────────────── -->
+    <!-- disciplines -->
     <section class="features" id="work">
       <div class="wrap">
         <header class="sec-head reveal" data-drift="0.05">
-          <p class="kicker">01 — Disciplines</p>
           <h2>Four lanes, one driver.</h2>
           <p class="sub">
             Code, distribution, games and sound. Different tools, the same instinct underneath:
@@ -129,51 +106,50 @@
           </p>
         </header>
 
-        <div class="cards">
-          <article class="card tilt">
-            <span class="card-idx mono">01</span>
+        <div class="lanes">
+          <article class="lane reveal" data-drift="0.03">
             <h3>Software developer</h3>
             <p>
               Builds the thing, then builds it again smaller. Front-end, back-end, whatever the
               idea needs before it's allowed to exist.
             </p>
+            <span class="lane-seal"><svg class="lane-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 15 9 24l10 9M29 15l10 9-10 9"/></svg></span>
           </article>
 
-          <article class="card tilt">
-            <span class="card-idx mono">02</span>
+          <article class="lane reveal" data-drift="0.05">
             <h3>Growth hacker</h3>
             <p>
               Finds the loop, cuts the friction, measures what actually moved. Distribution treated
               as a design problem — not an afterthought.
             </p>
+            <span class="lane-seal"><svg class="lane-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 36l10-11 7 6 15-18M30 13h10v10"/></svg></span>
           </article>
 
-          <article class="card tilt">
-            <span class="card-idx mono">03</span>
+          <article class="lane reveal" data-drift="0.03">
             <h3>Gamer</h3>
             <p>
               Years of reading systems, timings and metas. Turns out that's decent training for
               shipping: most problems are just unfamiliar maps.
             </p>
+            <span class="lane-seal"><svg class="lane-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v10M11 26h10M32 24h.01M37 29h.01"/><rect x="5" y="15" width="38" height="20" rx="9"/></svg></span>
           </article>
 
-          <article class="card tilt">
-            <span class="card-idx mono">04</span>
+          <article class="lane reveal" data-drift="0.05">
             <h3>Music producer</h3>
             <p>
               Beats, arrangement, mix. The same instinct as a good interface — get the rhythm right
               and everything else falls into place.
             </p>
+            <span class="lane-seal"><svg class="lane-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 24v0M14 17v14M20 10v28M26 19v10M32 14v20M38 21v6"/></svg></span>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ── RATIO ──────────────────────────────────────────── -->
+    <!-- ratio -->
     <section class="ratio" id="ratio">
       <div class="wrap ratio-grid">
         <div class="ratio-copy reveal" data-drift="0.04">
-          <p class="kicker">02 — The ratio</p>
           <h2>Everything grows by φ.</h2>
           <p class="sub">
             One number keeps turning up — in a shell, in a mix, in a layout that simply feels
@@ -192,21 +168,10 @@
             <div class="spiral-pop pop">
               <div class="spiral-tilt">
                 <svg class="spiral" viewBox="0 0 500 500" role="img" aria-label="Animated golden ratio spiral">
-                  <defs>
-                    <linearGradient id="spiralGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#35e0c8" />
-                      <stop offset="50%" stop-color="#7c5cff" />
-                      <stop offset="100%" stop-color="#ff7ac6" />
-                    </linearGradient>
-                    <filter id="spiralBlur" x="-45%" y="-45%" width="190%" height="190%">
-                      <feGaussianBlur stdDeviation="14" />
-                    </filter>
-                  </defs>
-                  <circle class="spiral-glow" cx="250" cy="250" r="120" fill="url(#spiralGrad)" filter="url(#spiralBlur)" />
                   <g class="spiral-rotor">
                     <path class="spiral-chambers" />
                     <path class="spiral-line" />
-                    <circle class="spiral-dot" r="4" fill="#ffffff" />
+                    <circle class="spiral-dot" r="4" />
                   </g>
                 </svg>
               </div>
@@ -216,7 +181,7 @@
       </div>
     </section>
 
-    <!-- ── MOTION ─────────────────────────────────────────── -->
+    <!-- motion -->
     <section class="motion" id="motion">
       <div class="motion-stage" aria-hidden="true">
         <span class="mline" data-speed="-0.22">THE</span>
@@ -225,26 +190,19 @@
       </div>
 
       <div class="wrap motion-copy reveal" data-drift="0.045">
-        <p class="kicker">03 — Motion</p>
         <h2>Built to keep moving.</h2>
         <p class="sub">
           Every plane here drifts at its own speed — the way the work does. Four disciplines, one
           scene, and a list that refuses to close.
         </p>
-
-        <ul class="facts">
-          <li><strong>4</strong><span>disciplines</span></li>
-          <li><strong>1</strong><span>person</span></li>
-          <li><strong>0</strong><span>shortcuts</span></li>
-        </ul>
+        <p class="facts">4 disciplines · 1 person · 0 shortcuts</p>
       </div>
     </section>
 
-    <!-- ── MUSIC ──────────────────────────────────────────── -->
+    <!-- music -->
     <section class="music" id="music">
       <div class="wrap">
         <header class="sec-head reveal" data-drift="0.04">
-          <p class="kicker">04 — Music</p>
           <h2>Out of the DAW.</h2>
           <p class="sub">
             One from the producer side — press play and it plays right here, without leaving
@@ -268,42 +226,43 @@
         </div>
 
         <p class="music-more reveal">
-          <a class="btn ghost yt" href="https://www.youtube.com/@m4rduk444/videos" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
-              <path d="M10.6 9.6l4.4 2.4-4.4 2.4z" fill="currentColor" stroke="none" />
-            </svg>
+          <a class="btn text yt" href="https://www.youtube.com/@m4rduk444/videos" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="4" /><path d="M10.6 9.6l4.4 2.4-4.4 2.4z" fill="currentColor" stroke="none" /></svg>
             The rest on YouTube
           </a>
         </p>
       </div>
     </section>
 
-    <!-- ── MORE ───────────────────────────────────────────── -->
+    <!-- more -->
     <section class="start" id="more">
       <div class="wrap">
         <div class="cta reveal" data-drift="0.06">
-          <p class="kicker">05 — More</p>
           <h2>The peaceful killer.</h2>
           <p class="sub">
             Builds, experiments, sets and tracks still in the oven. This page keeps the door open —
             new work gets added right here as it lands.
           </p>
           <div class="hero-actions">
-            <a class="btn primary" href="#top">Back to the top</a>
+            <a class="btn seal" href="#top">Back to the top</a>
+          </div>
+          <div class="closing-socials">
+            <a class="btn text" href="https://instagram.com/m4.rduk" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg> @m4.rduk</a>
+            <a class="btn text" href="https://youtube.com/@m4rduk444" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="4" /><path d="M10.6 9.6l4.4 2.4-4.4 2.4z" fill="currentColor" stroke="none" /></svg> @m4rduk444</a>
+            <a class="btn text" href="https://x.com/m4rduk3" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg> @m4rduk3</a>
           </div>
         </div>
       </div>
 
       <footer class="foot">
-        <span class="brand"><span class="brand-mark" aria-hidden="true"></span> M4RDUK</span>
+        <span class="brand"><span class="seal-mark" aria-hidden="true">M4</span> M4RDUK</span>
         <span class="foot-right">
-          <span class="mono">the peaceful killer · 2026</span>
+          <span class="foot-note">the peaceful killer · 2026</span>
         </span>
       </footer>
     </section>
   </main>
 
-  <script src="main.js?v=12"></script>
+  <script src="main.js?v=16"></script>
 </body>
 </html>

@@ -5,3 +5,5 @@ qa/test-results/
 qa/playwright-report/
 .DS_Store
 *.log
+qa/package-lock.json
+_site/
