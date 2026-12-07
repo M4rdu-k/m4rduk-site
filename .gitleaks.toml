@@ -1,0 +1,13 @@
+# Scan the shipped source. Generated QA output is gitignored, never shipped,
+# and its JSON test ids look like tokens to the generic rules.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "generated QA output and installed dependencies"
+paths = [
+  '''qa/reports/''',
+  '''qa/test-results/''',
+  '''qa/playwright-report/''',
+  '''qa/node_modules/''',
+]
