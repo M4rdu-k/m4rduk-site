@@ -10,7 +10,6 @@
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const planes = Array.from(document.querySelectorAll("[data-depth]"));
   const lines = Array.from(document.querySelectorAll(".mline"));
-  const cards = Array.from(document.querySelectorAll(".tilt"));
   const progressBar = document.querySelector(".progress span");
   const stage = document.querySelector(".motion-stage");
   const hero = document.querySelector(".hero");
@@ -41,7 +40,6 @@
   };
 
   let driftTargets = [];
-  let cardTargets = [];
 
   const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
   const depthScale = () => Math.min(1, window.innerWidth / 1000);
@@ -171,7 +169,6 @@
 
     // clear the drift offsets first so measurements stay honest
     for (const el of driftEls) el.style.removeProperty("--dy");
-    for (const el of cards) el.style.removeProperty("--dy");
 
     driftTargets = driftEls.map((el) => {
       const r = el.getBoundingClientRect();
@@ -181,11 +178,6 @@
         h: r.height,
         speed: parseFloat(el.dataset.drift || "0"),
       };
-    });
-
-    cardTargets = cards.map((el) => {
-      const r = el.getBoundingClientRect();
-      return { el, top: r.top + window.scrollY, h: r.height };
     });
   }
 
@@ -270,41 +262,12 @@
       d.el.style.setProperty("--dy", (dist * d.speed * driftBoost).toFixed(1) + "px");
     }
 
-    for (let i = 0; i < cardTargets.length; i++) {
-      const c = cardTargets[i];
-      const dist = c.top + c.h / 2 - mid;
-      const speed = (0.014 + i * 0.006) * driftBoost;
-      c.el.style.setProperty("--dy", (dist * speed).toFixed(1) + "px");
-    }
-
     if (progressBar) {
       const max = Math.max(1, state.docH - state.vh);
       progressBar.style.width = clamp(state.scroll / max, 0, 1) * 100 + "%";
     }
 
     requestAnimationFrame(frame);
-  }
-
-  /* ── Card tilt ────────────────────────────────────────── */
-  for (const card of cards) {
-    card.addEventListener(
-      "pointermove",
-      (e) => {
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        card.style.setProperty("--ry", (px * 11).toFixed(2) + "deg");
-        card.style.setProperty("--rx", (-py * 11).toFixed(2) + "deg");
-        card.style.setProperty("--gx", ((px + 0.5) * 100).toFixed(1) + "%");
-        card.style.setProperty("--gy", ((py + 0.5) * 100).toFixed(1) + "%");
-      },
-      { passive: true }
-    );
-
-    card.addEventListener("pointerleave", () => {
-      card.style.setProperty("--ry", "0deg");
-      card.style.setProperty("--rx", "0deg");
-    });
   }
 
   /* ── Reveal on scroll ─────────────────────────────────── */
@@ -320,7 +283,7 @@
     { threshold: 0.15, rootMargin: "0px 0px -6% 0px" }
   );
 
-  document.querySelectorAll(".reveal, .card, .pop").forEach((el) => io.observe(el));
+  document.querySelectorAll(".reveal, .pop").forEach((el) => io.observe(el));
 
   /* ── Boot ─────────────────────────────────────────────── */
   buildSpiral();
@@ -333,9 +296,9 @@
   }
 
   // the hint says mouse on desktop, tilt on touch
-  const hint = document.querySelector(".eyebrow");
+  const hint = document.querySelector(".lede-hint");
   if (hint && coarse.matches) {
-    hint.lastChild.textContent = "Tilt · scroll";
+    hint.textContent = "Tilt or scroll and watch them pull apart.";
   }
 
   const emblemVideo = document.querySelector(".emblem-video");
@@ -347,7 +310,7 @@
       emblemVideo.pause();
     }
     // reveal everything, leave the planes where they are
-    document.querySelectorAll(".reveal, .card, .pop").forEach((el) => el.classList.add("in"));
+    document.querySelectorAll(".reveal, .pop").forEach((el) => el.classList.add("in"));
     if (progressBar) progressBar.style.width = "0%";
   } else {
     requestAnimationFrame((t) => { state.last = t; frame(t); });
