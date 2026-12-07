@@ -15,7 +15,7 @@ fi
 
 echo "-- 2. secrets in the working tree and git history --"
 if command -v gitleaks >/dev/null 2>&1; then
-  gitleaks dir . --no-banner --redact --exit-code 1 || FAIL=1
+  gitleaks dir . --no-banner --redact -v --exit-code 1 || FAIL=1
 else
   echo "gitleaks not installed; documented patterns keep it out of scope:"
   echo "  install: brew install gitleaks | or download the release binary"
