@@ -222,4 +222,4 @@ The supplied chrome angel video in a 9:16 frame, left and right edges feathered 
 - **Don't** use pure #000 or #fff.
 - **Don't** use blur filters on mist; it is gradient-only.
 
-Not canonized (defects the build carries): the hero `scroll` label (tiny uppercase tracked micro-caption with a drop line) is an eyebrow-style device and is not a rule for new surfaces. The surface brief placed the emblem centered with the wordmark vertical on the left and Listen bottom-centre; the build places the emblem right of center and Listen left-aligned under the copy. The build is recorded as shipped.
+Not canonized (defects the build carries): the hero `scroll` label (tiny uppercase tracked micro-caption with a drop line) is an eyebrow-style device and is not a rule for new surfaces. The surface brief placed the emblem centered with the wordmark vertical on the left and Listen bottom-centre; the build places the emblem right of center and Listen left-aligned under the copy. The build is recorded as shipped. The text-button hover color is pure #fff in the build, which contradicts the no-pure-white rule; it is drift, and the rule stands.
